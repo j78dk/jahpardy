@@ -21,7 +21,7 @@
 # Gem filen som UTF-8, så æ, ø og å bliver vist rigtigt.
 # ==========================================================
 
-Title: Julefrokost Jeopardy
+Title: Julefrokost Jahpardy
 Teams: Hold 1, Hold 2, Hold 3
 # Antal skjulte "Dobbelt eller intet"-felter:
 Chance: 3
