@@ -107,7 +107,7 @@ h1{margin:0;font-size:clamp(26px,3.4vw,44px)}
 {
 const TXT="jeopardy.txt";
 const escL=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
-
+ 
 /* Læs tekstformatet: Category1:, Answer1.1:, Question1.1:, Sound1.1:, SoundAnswer1.1:, Points1.1: */
 function parse(txt){
   const G={titel:"Julefrokost Jeopardy",hold:["Hold 1","Hold 2","Hold 3"],chancefelter:3,minuspoint:false,kategorier:[]},cats={},warn=[];
@@ -134,7 +134,7 @@ function parse(txt){
     return{navn:C.navn,felter};}).filter(C=>C.felter.length);
   return{G,warn};
 }
-
+ 
 function fail(msg){
   document.getElementById("board").innerHTML=`<div style="grid-column:1/-1;max-width:700px;margin:40px auto;font-size:20px">
     <p><b>${escL(msg)}</b></p>
@@ -153,7 +153,7 @@ function boot(txt){
   started=true;start(G);
 }
 fetch(TXT,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.text()}).then(boot).catch(()=>fail("Kunne ikke hente "+TXT+"."));
-
+ 
 function start(G){
 const CATS=(G.kategorier||[]).filter(c=>c&&Array.isArray(c.felter));
 const ROWS=Math.max(0,...CATS.map(c=>c.felter.length));
@@ -170,7 +170,7 @@ let S=fresh();
 try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
 while(S.names.length<3)S.names.push("Hold "+(S.names.length+1));
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-
+ 
 /* Lydfiler: tjek én gang om hver fil findes */
 const audioOK={};
 function probe(src){if(!src||src in audioOK)return;audioOK[src]=null;const a=new Audio();a.preload="metadata";
@@ -202,11 +202,11 @@ document.addEventListener("pointerdown",e=>{if(e.target.closest("#bar")){draggin
 document.addEventListener("pointermove",e=>{if(dragging)seek(e)});
 document.addEventListener("pointerup",()=>{dragging=false});
 document.addEventListener("keydown",e=>{if(e.target.id!=="bar"||!player)return;if(e.key==="ArrowRight"){player.currentTime=Math.min(player.duration||0,player.currentTime+5);updAud()}if(e.key==="ArrowLeft"){player.currentTime=Math.max(0,player.currentTime-5);updAud()}});
-
+ 
 const board=document.getElementById("board"),teams=document.getElementById("teams"),ov=document.getElementById("ov"),turnEl=document.getElementById("turn");
 board.style.gridTemplateColumns=`repeat(${CATS.length||1},minmax(0,1fr))`;
 board.style.gridTemplateRows=`auto repeat(${ROWS||1},minmax(0,1fr))`;
-
+ 
 function drawBoard(){
   let h=CATS.map(c=>`<div class="cat">${esc(c.navn)}</div>`).join("");
   for(let j=0;j<ROWS;j++)h+=CATS.map((c,i)=>{const f=c.felter[j],id=i+"-"+j;if(!f)return"<div></div>";const u=S.used.includes(id);
@@ -221,7 +221,7 @@ function drawTeams(){
     <div class="score${S.scores[t]<0?" neg":""}">${fmt(S.scores[t])}</div>
     <div class="adj"><button data-adj="${t}" data-v="-100">−100</button><button data-adj="${t}" data-v="100">+100</button><button class="${t===S.turn?"mine":""}" data-turn="${t}">Vælger</button></div></div>`).join("");
 }
-
+ 
 /* Et felt i spil */
 let cur=null; // {i,j,f,id,chance,stage,team,mode}
 function open(id){
@@ -229,9 +229,8 @@ function open(id){
   cur={i,j,f,id,chance:S.chance.includes(id),stage:S.chance.includes(id)?"chance":"clue",team:S.turn,mode:"normal"};
   ov.hidden=false;drawOv();
 }
-/* Når lydfilen findes, vises Answer-teksten IKKE (den kan afsløre nummeret).
-   I stedet vises SoundAnswer, eller en standardtekst. Answer kan vises som hint. */
-function clueText(f){return audioOK[f.lyd]===true?"Lyt! Hvilket nummer er det?":f.svar}
+/* Answer vises altid. Er Answer tom, vises en standardtekst. */
+function clueText(f){return f.svar||"Lyt! Hvilket nummer er det?"}
 function drawOv(){
   if(!cur){ov.hidden=true;return}
   const{f,i}=cur,p=cur.stage==="chance"?f.point|0:val(),top=`<div class="ov-top">${esc(CATS[i].navn)} · <span class="ov-pts">${p}</span>${cur.hint?" (hint brugt)":""}</div>`;
@@ -276,7 +275,7 @@ function checkEnd(){
   <ol class="end-list">${order.map(o=>`<li>${esc(o.n)}: <b>${fmt(o.s)}</b></li>`).join("")}</ol>
   <div class="row"><button class="btn" id="closeend">Se brættet</button><button class="btn main" id="newgame2">Nyt spil</button></div>`;
 }
-
+ 
 document.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
   if(b.dataset.tile){open(b.dataset.tile);return}
@@ -309,3 +308,4 @@ drawBoard();drawTeams();checkEnd();
 </script>
 </body>
 </html>
+ 
