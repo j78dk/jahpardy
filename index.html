@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- Spørgsmål og svar ligger i jeopardy.txt ved siden af denne fil. -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Julefrokost Jahpardy</title>
+<title>Julefrokost Jeopardy</title>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="icon-512.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -227,7 +227,9 @@ function open(id){
   cur={i,j,f,id,chance:S.chance.includes(id),stage:S.chance.includes(id)?"chance":"clue",team:S.turn,mode:"normal"};
   ov.hidden=false;drawOv();
 }
-function clueText(f){return audioOK[f.lyd]===true&&f.lydSvar?f.lydSvar:f.svar}
+/* Når lydfilen findes, vises Answer-teksten IKKE (den kan afsløre nummeret).
+   I stedet vises SoundAnswer, eller en standardtekst. Answer kan vises som hint. */
+function clueText(f){return audioOK[f.lyd]===true?(f.lydSvar||"Lyt! Hvilket nummer er det?"):f.svar}
 function drawOv(){
   if(!cur){ov.hidden=true;return}
   const{f,i}=cur,p=f.point|0,top=`<div class="ov-top">${esc(CATS[i].navn)} · <span class="ov-pts">${p}</span></div>`;
@@ -243,6 +245,7 @@ function drawOv(){
   const hasA=audioOK[f.lyd]===true,checking=f.lyd&&audioOK[f.lyd]===null;
   const head=cur.mode==="double"?`<div class="ov-top" style="color:var(--lamp)">${esc(S.names[cur.team])} spiller dobbelt eller intet</div>`:"";
   let h=`${top}${head}<p class="clue">${esc(clueText(f))}</p>`;
+  if(hasA&&f.svar&&cur.stage==="clue")h+=cur.hint?`<p class="rule">Hint: ${esc(f.svar)}</p>`:`<div class="row"><button class="btn" id="hint">Vis hint</button></div>`;
   if(hasA)h+=`<div class="aud"><button class="ibtn" id="play" aria-label="Afspil">${ICON_PLAY}</button><button class="ibtn sec" id="stop" aria-label="Stop"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/></svg></button>
     <div class="bar" id="bar" role="slider" aria-label="Sangens forløb" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><div class="fill" id="fill"></div></div><span class="time" id="time">0:00 / 0:00</span></div>`;
   else if(checking)h+=`<p class="muted">Leder efter lydfil …</p>`;
@@ -279,6 +282,7 @@ document.addEventListener("click",e=>{
   if(b.dataset.pick!==undefined){cur.team=+b.dataset.pick;drawOv();return}
   if(b.dataset.mode){cur.mode=b.dataset.mode;cur.stage="clue";drawOv();return}
   if(b.id==="reveal"){cur.stage="resp";drawOv();return}
+  if(b.id==="hint"){cur.hint=true;drawOv();return}
   if(b.id==="play"){const a=getPlayer();if(!a)return;if(a.paused)a.play().catch(()=>{});else a.pause();return}
   if(b.id==="stop"){if(player){player.pause();player.currentTime=0;updAud()}return}
   if(b.dataset.win!==undefined){const t=+b.dataset.win;S.scores[t]+=cur.f.point|0;S.turn=t;close();return}
