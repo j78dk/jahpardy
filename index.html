@@ -118,6 +118,7 @@ function parse(txt){
     m=line.match(/^(teams|hold)\s*:\s*(.*)$/i);if(m){const t=m[2].split(",").map(x=>x.trim()).filter(Boolean);if(t.length)G.hold=t;return}
     m=line.match(/^(chance)\s*:\s*(\d+)/i);if(m){G.chancefelter=+m[2];return}
     m=line.match(/^(minus)\s*:\s*(.*)$/i);if(m){G.minuspoint=/^(ja|yes|true|1)$/i.test(m[2].trim());return}
+    m=line.match(/^(hintcost|hintpris)\s*:\s*(\d+)/i);if(m){G.hintpris=Math.min(100,+m[2]);return}
     m=line.match(/^([a-zA-ZæøåÆØÅ]+)\s*(\d+)(?:\.(\d+))?\s*:\s*(.*)$/);
     const key=m&&alias[m[1].toLowerCase()];
     if(!key){warn.push("Linje "+(n+1)+" blev ikke forstået: "+line);return}
@@ -156,7 +157,8 @@ fetch(TXT,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.status);return
 function start(G){
 const CATS=(G.kategorier||[]).filter(c=>c&&Array.isArray(c.felter));
 const ROWS=Math.max(0,...CATS.map(c=>c.felter.length));
-const NCH=Math.max(0,G.chancefelter|0),MINUS=!!G.minuspoint;
+const NCH=Math.max(0,G.chancefelter|0),MINUS=!!G.minuspoint,HINTPCT=G.hintpris==null?50:G.hintpris;
+const val=()=>{const p=cur.f.point|0;return cur.hint?Math.round(p*(100-HINTPCT)/100):p};
 const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
 const fmt=n=>(n<0?"−":"")+Math.abs(n).toLocaleString("da-DK");
 document.getElementById("title").textContent=G.titel||"Julefrokost Jeopardy";
@@ -229,10 +231,10 @@ function open(id){
 }
 /* Når lydfilen findes, vises Answer-teksten IKKE (den kan afsløre nummeret).
    I stedet vises SoundAnswer, eller en standardtekst. Answer kan vises som hint. */
-function clueText(f){return audioOK[f.lyd]===true?(f.lydSvar||"Lyt! Hvilket nummer er det?"):f.svar}
+function clueText(f){return audioOK[f.lyd]===true?"Lyt! Hvilket nummer er det?":f.svar}
 function drawOv(){
   if(!cur){ov.hidden=true;return}
-  const{f,i}=cur,p=f.point|0,top=`<div class="ov-top">${esc(CATS[i].navn)} · <span class="ov-pts">${p}</span></div>`;
+  const{f,i}=cur,p=cur.stage==="chance"?f.point|0:val(),top=`<div class="ov-top">${esc(CATS[i].navn)} · <span class="ov-pts">${p}</span>${cur.hint?" (hint brugt)":""}</div>`;
   if(cur.stage==="chance"){
     const sc=S.scores[cur.team],stake=sc>0?`Rigtigt svar fordobler holdets point til ${fmt(sc*2)}. Forkert svar giver 0 point.`:`Holdet har ingen point endnu, så det spiller om ${fmt(p*2)} point. Forkert svar giver 0.`;
     ov.innerHTML=`${top}<svg class="ov-lion" aria-hidden="true"><use href="#lion"/></svg><p class="chance">Dobbelt<br>eller intet!</p>
@@ -245,7 +247,8 @@ function drawOv(){
   const hasA=audioOK[f.lyd]===true,checking=f.lyd&&audioOK[f.lyd]===null;
   const head=cur.mode==="double"?`<div class="ov-top" style="color:var(--lamp)">${esc(S.names[cur.team])} spiller dobbelt eller intet</div>`:"";
   let h=`${top}${head}<p class="clue">${esc(clueText(f))}</p>`;
-  if(hasA&&f.svar&&cur.stage==="clue")h+=cur.hint?`<p class="rule">Hint: ${esc(f.svar)}</p>`:`<div class="row"><button class="btn" id="hint">Vis hint</button></div>`;
+  if(hasA&&f.lydSvar&&cur.hint)h+=`<p class="rule">Hint: ${esc(f.lydSvar)}</p>`;
+  else if(hasA&&f.lydSvar&&cur.stage==="clue"&&cur.mode!=="double")h+=`<div class="row"><button class="btn" id="hint">Vis hint (feltet giver så ${Math.round((f.point|0)*(100-HINTPCT)/100)} point)</button></div>`;
   if(hasA)h+=`<div class="aud"><button class="ibtn" id="play" aria-label="Afspil">${ICON_PLAY}</button><button class="ibtn sec" id="stop" aria-label="Stop"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/></svg></button>
     <div class="bar" id="bar" role="slider" aria-label="Sangens forløb" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><div class="fill" id="fill"></div></div><span class="time" id="time">0:00 / 0:00</span></div>`;
   else if(checking)h+=`<p class="muted">Leder efter lydfil …</p>`;
@@ -285,11 +288,11 @@ document.addEventListener("click",e=>{
   if(b.id==="hint"){cur.hint=true;drawOv();return}
   if(b.id==="play"){const a=getPlayer();if(!a)return;if(a.paused)a.play().catch(()=>{});else a.pause();return}
   if(b.id==="stop"){if(player){player.pause();player.currentTime=0;updAud()}return}
-  if(b.dataset.win!==undefined){const t=+b.dataset.win;S.scores[t]+=cur.f.point|0;S.turn=t;close();return}
-  if(b.dataset.lose!==undefined){S.scores[+b.dataset.lose]-=cur.f.point|0;save();drawTeams();b.disabled=true;return}
+  if(b.dataset.win!==undefined){const t=+b.dataset.win;S.scores[t]+=val();S.turn=t;close();return}
+  if(b.dataset.lose!==undefined){S.scores[+b.dataset.lose]-=val();save();drawTeams();b.disabled=true;return}
   if(b.id==="none"){close();return}
   if(b.dataset.res!==undefined){
-    const t=cur.team,p=cur.f.point|0,ok=b.dataset.res==="1";
+    const t=cur.team,p=val(),ok=b.dataset.res==="1";
     if(cur.mode==="double"){if(ok){S.scores[t]=S.scores[t]>0?S.scores[t]*2:p*2;S.turn=t}else{S.scores[t]=0}}
     else{if(ok){S.scores[t]+=p;S.turn=t}else if(MINUS){S.scores[t]-=p}}
     close();return}
