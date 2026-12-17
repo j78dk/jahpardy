@@ -111,7 +111,7 @@ const escL=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"
 /* Læs tekstformatet: Category1:, Answer1.1:, Question1.1:, Sound1.1:, SoundAnswer1.1:, Points1.1: */
 function parse(txt){
   const G={titel:"Julefrokost Jeopardy",hold:["Hold 1","Hold 2","Hold 3"],chancefelter:3,minuspoint:false,kategorier:[]},cats={},warn=[];
-  const alias={category:"cat",kategori:"cat",answer:"svar",svar:"svar",question:"spoergsmaal","spørgsmål":"spoergsmaal",sporgsmaal:"spoergsmaal",sound:"lyd",lyd:"lyd",soundanswer:"lydSvar",lydsvar:"lydSvar",points:"point",point:"point"};
+  const alias={category:"cat",kategori:"cat",answer:"svar",svar:"svar",question:"spoergsmaal","spørgsmål":"spoergsmaal",sporgsmaal:"spoergsmaal",sound:"lyd",lyd:"lyd",soundanswer:"tip",lydsvar:"tip",hint:"tip",tip:"tip",points:"point",point:"point"};
   txt.replace(/^\uFEFF/,"").split(/\r?\n/).forEach((raw,n)=>{
     const line=raw.trim();if(!line||line.startsWith("#"))return;
     let m=line.match(/^(title|titel)\s*:\s*(.*)$/i);if(m){G.titel=m[2];return}
@@ -130,7 +130,7 @@ function parse(txt){
     if(key==="point")F.point=parseInt(val,10)||F.point;else F[key]=val;
   });
   G.kategorier=Object.keys(cats).map(Number).sort((a,b)=>a-b).map(c=>{const C=cats[c];
-    const felter=Object.keys(C.felter).map(Number).sort((a,b)=>a-b).map(f=>C.felter[f]).filter(F=>{if(!F.svar&&!F.lydSvar||!F.spoergsmaal){warn.push(C.navn+": et felt mangler Answer eller Question.");return false}return true});
+    const felter=Object.keys(C.felter).map(Number).sort((a,b)=>a-b).map(f=>C.felter[f]).filter(F=>{if(!F.svar&&!F.lyd||!F.spoergsmaal){warn.push(C.navn+": et felt mangler Answer eller Question.");return false}return true});
     return{navn:C.navn,felter};}).filter(C=>C.felter.length);
   return{G,warn};
 }
@@ -247,8 +247,8 @@ function drawOv(){
   const hasA=audioOK[f.lyd]===true,checking=f.lyd&&audioOK[f.lyd]===null;
   const head=cur.mode==="double"?`<div class="ov-top" style="color:var(--lamp)">${esc(S.names[cur.team])} spiller dobbelt eller intet</div>`:"";
   let h=`${top}${head}<p class="clue">${esc(clueText(f))}</p>`;
-  if(hasA&&f.lydSvar&&cur.hint)h+=`<p class="rule">Hint: ${esc(f.lydSvar)}</p>`;
-  else if(hasA&&f.lydSvar&&cur.stage==="clue"&&cur.mode!=="double")h+=`<div class="row"><button class="btn" id="hint">Vis hint (feltet giver så ${Math.round((f.point|0)*(100-HINTPCT)/100)} point)</button></div>`;
+  if(f.tip&&cur.hint)h+=`<p class="rule">Hint: ${esc(f.tip)}</p>`;
+  else if(f.tip&&cur.stage==="clue"&&cur.mode!=="double")h+=`<div class="row"><button class="btn" id="hint">Vis hint (feltet giver så ${Math.round((f.point|0)*(100-HINTPCT)/100)} point)</button></div>`;
   if(hasA)h+=`<div class="aud"><button class="ibtn" id="play" aria-label="Afspil">${ICON_PLAY}</button><button class="ibtn sec" id="stop" aria-label="Stop"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/></svg></button>
     <div class="bar" id="bar" role="slider" aria-label="Sangens forløb" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><div class="fill" id="fill"></div></div><span class="time" id="time">0:00 / 0:00</span></div>`;
   else if(checking)h+=`<p class="muted">Leder efter lydfil …</p>`;
