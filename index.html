@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<!-- Spørgsmål og svar ligger i jeopardy.txt ved siden af denne fil. -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Julefrokost Jeopardy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE christmas-lunch game show on a projector: loud, festive, legible from the back row
+   IDEA a reggae sound-system flyer: red, gold and green stripes, the lion as emblem
+   PICTURE the board itself fills the screen; a clue opens as a full-screen card with the lion on chance
+   COLOUR near-black ground, red category plates, green tiles with gold numbers, gold for chance and the active team
+   TYPE Big Shoulders Display for numbers and categories + Atkinson Hyperlegible for clues
+   LAYOUT one screen: title bar, 5x5 board, three team cards along the bottom */
+:root{--bg:#0e0d0b;--ink:#fffaf0;--red:#e31b23;--gold:#fcd116;--green:#009b3a;--brick:#00873a;--brick2:#c8161d;--lamp:#fcd116;--soft:#d6cfbf;--card:#1c1a16}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:18px/1.4 "Atkinson Hyperlegible",system-ui,sans-serif;display:flex;flex-direction:column;overflow-x:clip}
+.big,h1,.cat,.tile,.score,.ov-pts{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;line-height:1.05}
+.stripe{height:12px;background:linear-gradient(to bottom,var(--red) 0 33.33%,var(--gold) 33.33% 66.66%,var(--green) 66.66%)}
+.logo{width:clamp(44px,5vw,68px);height:clamp(44px,5vw,68px);flex:none}
+.brand{display:flex;align-items:center;gap:12px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px max(16px,2vw)}
+h1{margin:0;font-size:clamp(26px,3.4vw,44px)}
+.turn{font-weight:700;color:var(--lamp);font-size:clamp(16px,1.6vw,22px)}
+.hbtn{background:none;border:2px solid var(--soft);color:var(--ink);border-radius:10px;min-height:40px;padding:0 14px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.board{flex:1;display:grid;gap:clamp(4px,.6vw,10px);padding:0 max(16px,2vw);grid-template-rows:auto repeat(5,minmax(0,1fr));min-height:340px}
+.cat{background:var(--brick2);display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 6px;border-radius:10px;font-size:clamp(15px,1.9vw,28px);hyphens:auto;overflow-wrap:break-word}
+.tile{background:var(--brick);border:0;color:var(--gold);border-radius:10px;font-size:clamp(28px,4.6vw,68px);cursor:pointer;box-shadow:inset 0 -6px 0 rgba(0,0,0,.25);transition:transform .15s}
+.tile:hover{transform:scale(1.03)}
+.tile:focus-visible,.btn:focus-visible,.hbtn:focus-visible{outline:4px solid var(--lamp);outline-offset:2px}
+.tile.used{background:transparent;border:2px dashed #4a3a35;color:transparent;cursor:default;box-shadow:none;transform:none}
+.teams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,1vw,14px);padding:clamp(8px,1vw,14px) max(16px,2vw) clamp(10px,1.2vw,16px)}
+.team{background:var(--card);border-radius:14px;padding:10px 14px;border:4px solid transparent;display:flex;flex-direction:column;gap:4px}
+.team{border-top:6px solid var(--green)}
+.team:nth-child(2){border-top-color:var(--gold)}
+.team:nth-child(3){border-top-color:var(--red)}
+.team.on{border-color:var(--lamp)}
+.team input{background:transparent;border:0;border-bottom:2px solid #4a3a35;color:var(--ink);font-family:inherit;font-size:clamp(16px,1.6vw,22px);font-weight:700;width:100%;padding:2px 0}
+.team input:focus{outline:none;border-color:var(--lamp)}
+.score{font-size:clamp(34px,4.4vw,64px);white-space:nowrap}
+.score.neg{color:#ff7a7f}
+.ov-lion{width:min(16vw,15vh,200px);height:min(16vw,15vh,200px);flex:none}
+.ov{border-top:12px solid var(--gold)}
+.adj{display:flex;gap:6px;flex-wrap:wrap}
+.adj button{flex:1;min-height:36px;background:none;border:1px solid #5a4842;color:var(--soft);border-radius:8px;font-family:inherit;font-size:14px;cursor:pointer}
+.adj button.mine{border-color:var(--lamp);color:var(--lamp)}
+.ov{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:safe center;padding:clamp(20px,4vw,60px);text-align:center;gap:clamp(10px,1.6vh,24px);overflow:auto}
+.ov[hidden]{display:none}
+.ov-top{color:var(--soft);font-size:clamp(18px,2vw,26px);font-weight:700}
+.ov-pts{color:var(--lamp)}
+.clue{font-size:clamp(30px,4.6vw,72px);font-weight:700;line-height:1.2;max-width:1100px;text-wrap:balance;margin:0}
+.resp{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;font-size:clamp(32px,4.4vw,66px);background:var(--lamp);color:#17110f;padding:8px 26px;border-radius:14px;max-width:1100px}
+.chance{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;font-size:min(10vw,11vh,150px);color:var(--lamp);line-height:.95;margin:0;animation:pop .6s ease-out}
+@keyframes pop{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
+.rule{font-size:clamp(18px,2vw,26px);max-width:900px;margin:0;color:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.btn{min-height:56px;padding:0 24px;border-radius:14px;border:3px solid var(--ink);background:none;color:var(--ink);font-family:inherit;font-size:clamp(17px,1.7vw,22px);font-weight:700;cursor:pointer}
+.btn.main{background:var(--lamp);border-color:var(--lamp);color:#17110f}
+.btn.ok{background:var(--green);border-color:var(--green)}
+.btn.no{background:var(--red);border-color:var(--red)}
+.btn.sel{background:var(--ink);color:#17110f}
+.aud{display:flex;align-items:center;gap:14px;width:min(900px,100%);background:var(--card);border-radius:999px;padding:10px 22px 10px 10px}
+.ibtn{flex:none;width:64px;height:64px;border-radius:50%;border:0;background:var(--gold);color:#0e0d0b;display:grid;place-items:center;cursor:pointer}
+.ibtn.sec{width:52px;height:52px;background:none;border:3px solid var(--ink);color:var(--ink)}
+.ibtn svg{width:30px;height:30px;fill:currentColor}
+.ibtn.sec svg{width:22px;height:22px}
+.ibtn:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+.bar{flex:1;height:18px;border-radius:9px;background:#3a352c;position:relative;cursor:pointer;touch-action:none;overflow:hidden}
+.bar .fill{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(to right,var(--red),var(--gold),var(--green));border-radius:9px}
+.time{flex:none;font-variant-numeric:tabular-nums;font-weight:700;font-size:clamp(16px,1.6vw,22px);white-space:nowrap;color:var(--soft)}
+@media(max-width:600px){.time{display:none}}
+.muted{color:var(--soft);font-size:15px}
+.end-list{font-size:clamp(22px,2.6vw,34px);margin:0;padding:0;list-style:none}
+.end-list li{margin:6px 0}
+@media(max-width:700px){.teams{grid-template-columns:minmax(0,1fr)}.board{min-height:420px}}
+@media(prefers-reduced-motion:reduce){.chance{animation:none}.tile{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="lionGradient" gradientTransform="rotate(90)">
+      <stop offset="33.33%" stop-color="#e31b23"/><stop offset="33.33%" stop-color="#fcd116"/>
+      <stop offset="66.66%" stop-color="#fcd116"/><stop offset="66.66%" stop-color="#009b3a"/>
+    </linearGradient>
+    <symbol id="lion" viewBox="0 0 1570 1570">
+      <g transform="translate(-432.356 -873.5)"><path fill="url(#lionGradient)" d="M473.5 431.5a3571 3571 0 0 1 12 8q2.62-2.221 3.5-6 4.64-19.323-4-37-10.116-13.537-26.5-8.5-17.031 9.91-30.5 24.5l-.5-1q16.063-29.814 45-47.5-7.809.43-15 4-27.036 13.006-50 32L368 443.5a353 353 0 0 0-5 23 2821 2821 0 0 0-41.5 48q6.995-1.053 14.5-4l1.5 1a626 626 0 0 1-17 29 328 328 0 0 1-14.5-16 30.5 30.5 0 0 1 0-11l48-50a292 292 0 0 1 8-26l21-19a166.6 166.6 0 0 1-1-31q5.916-21.572 23.5-35.5a162 162 0 0 1 33-19q2.92-1.487 6-1-19.543 16.537-32.5 38.5-1.952 2.853-2 6 17.868-22.87 41.5-39.5 37.608-23.851 81-13a192.7 192.7 0 0 1 43 14.5l-25 2q-28.131-.024-54 10.5 53.04-10.164 104 8 28.656 11.976 44 37.5-41.276-23.904-88-15.5 52.052 6.79 93 39a311 311 0 0 1 20.5 21.5q13.929 34.146 12 71-28.654-42.327-64.5-77 26.505 33.98 45.5 73a199.4 199.4 0 0 1 13.5 46.5 175.6 175.6 0 0 1-14.5 39.5q-12.808-49.104-38-93a172 172 0 0 0-13-18q24.752 53.786 32 113 1 14 0 28a127.5 127.5 0 0 1-18 20q-9.91-64.476-36.5-124l-2.5-5q-.607 3.412 1.5 6 22.261 70.105 13 143a289 289 0 0 1-28 16 395.2 395.2 0 0 0-8.5-93 146.6 146.6 0 0 0-8-26 817 817 0 0 1-3.5 125q-18.73 8.56-39 9 11.184-33.6 13-69 1.98-11.265 0-23-.91.186-1 1a448.5 448.5 0 0 1-34 92q-13.018 2.377-25-3.5-12.54-5.259-23-13.5a423 423 0 0 0 23-50 853 853 0 0 0 16.5-38 333 333 0 0 1-12.5 76q.519 1.794 1.5 0 47.357-93.94 40-199a1027 1027 0 0 1-12 62 361 361 0 0 1-12 35 753 753 0 0 0-2.5-60 8.4 8.4 0 0 0-.5-4q-2.028 3.14-1.5 7a679 679 0 0 1-31 119 395 395 0 0 1-18.5 44q-18.365-15.064-17-39 7.57-16.228 5-34a12.4 12.4 0 0 0-2.5-4q-16.2 19.902-22 45-30.936-9.33-51.5-34-4.806-8.01-2.5-17 4.822 14.178 18.5 20l1.5-1q-5.481-7.11-9-14a238 238 0 0 0 15.5 10 79 79 0 0 0-4-11q10.93 6.838 22.5 11.5l-14-15 1-.5a459 459 0 0 1 28 9.5 495 495 0 0 0-27-26q-15.145-9.281-33-10-7.791-3.136-14-8.5 0-1 1-1 5.865 2.028 12 3.5a3211 3211 0 0 1 45 3q9.7 3.95 14 13.5.09.814 1 1 1.95-4.214 0-8-3.514-14.266-13-25.5 17.54 3.51 24.5 20.5a50.4 50.4 0 0 0-1-17 693 693 0 0 0-9-28q21.442 12.852 28.5 37a62.2 62.2 0 0 0-.5-23 377 377 0 0 0-11-36q22.106 15.7 32 41-1.758-34.273-21.5-62.5 15.708 5.27 26.5 18.5a942 942 0 0 0 6.5 9 98 98 0 0 1 5.5 12q.246-9.026-3.5-17-9.726-33.215-33-58.5 29.91 12.096 53.5 34.5 1-1 0-2a224 224 0 0 1-11.5-14q-7.5-6.5-14-14a290 290 0 0 0-17-15q3.812-9.888 11-17.5 14.614-6.972 23.5 5.5-6.015-2.626-12.5-2.5 7.326 6.516 12 13.5a345 345 0 0 0-21-3.5 207 207 0 0 0 16 10.5m-95 26a549 549 0 0 0 32 4.5q-10.187 9.239-24 11l-13 1a241 241 0 0 1-19 9 886 886 0 0 1 24-25.5m3 3q.177 15.682 13.5 7 5.3-6.145-3.5-5a4.93 4.93 0 0 1-.5 3q-6.387 4.21-7-4-1.006-1.129-2.5-1" transform="translate(-840.204 -461.862)scale(4.16667)"/></g>
+    </symbol>
+  </defs>
+</svg>
+<div class="stripe"></div>
+<header>
+  <div class="brand"><svg class="logo" aria-hidden="true"><use href="#lion"/></svg><h1 id="title">Julefrokost Jeopardy</h1></div>
+  <span class="turn" id="turn"></span>
+  <button class="hbtn" id="newgame">Nyt spil</button>
+</header>
+<main class="board" id="board"></main>
+<section class="teams" id="teams"></section>
+<div class="ov" id="ov" hidden role="dialog" aria-modal="true"></div>
+<script>
+{
+const TXT="jeopardy.txt";
+const escL=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+
+/* Læs tekstformatet: Category1:, Answer1.1:, Question1.1:, Sound1.1:, SoundAnswer1.1:, Points1.1: */
+function parse(txt){
+  const G={titel:"Julefrokost Jeopardy",hold:["Hold 1","Hold 2","Hold 3"],chancefelter:3,minuspoint:false,kategorier:[]},cats={},warn=[];
+  const alias={category:"cat",kategori:"cat",answer:"svar",svar:"svar",question:"spoergsmaal","spørgsmål":"spoergsmaal",sporgsmaal:"spoergsmaal",sound:"lyd",lyd:"lyd",soundanswer:"lydSvar",lydsvar:"lydSvar",points:"point",point:"point"};
+  txt.replace(/^\uFEFF/,"").split(/\r?\n/).forEach((raw,n)=>{
+    const line=raw.trim();if(!line||line.startsWith("#"))return;
+    let m=line.match(/^(title|titel)\s*:\s*(.*)$/i);if(m){G.titel=m[2];return}
+    m=line.match(/^(teams|hold)\s*:\s*(.*)$/i);if(m){const t=m[2].split(",").map(x=>x.trim()).filter(Boolean);if(t.length)G.hold=t;return}
+    m=line.match(/^(chance)\s*:\s*(\d+)/i);if(m){G.chancefelter=+m[2];return}
+    m=line.match(/^(minus)\s*:\s*(.*)$/i);if(m){G.minuspoint=/^(ja|yes|true|1)$/i.test(m[2].trim());return}
+    m=line.match(/^([a-zA-ZæøåÆØÅ]+)\s*(\d+)(?:\.(\d+))?\s*:\s*(.*)$/);
+    const key=m&&alias[m[1].toLowerCase()];
+    if(!key){warn.push("Linje "+(n+1)+" blev ikke forstået: "+line);return}
+    const c=+m[2],f=m[3]?+m[3]:null,val=m[4].trim();
+    cats[c]=cats[c]||{navn:"Kategori "+c,felter:{}};
+    if(key==="cat"){cats[c].navn=val;return}
+    if(f===null){warn.push("Linje "+(n+1)+" mangler feltnummer, fx 1.2: "+line);return}
+    const F=cats[c].felter[f]=cats[c].felter[f]||{point:f*100};
+    if(key==="point")F.point=parseInt(val,10)||F.point;else F[key]=val;
+  });
+  G.kategorier=Object.keys(cats).map(Number).sort((a,b)=>a-b).map(c=>{const C=cats[c];
+    const felter=Object.keys(C.felter).map(Number).sort((a,b)=>a-b).map(f=>C.felter[f]).filter(F=>{if(!F.svar&&!F.lydSvar||!F.spoergsmaal){warn.push(C.navn+": et felt mangler Answer eller Question.");return false}return true});
+    return{navn:C.navn,felter};}).filter(C=>C.felter.length);
+  return{G,warn};
+}
+
+function fail(msg){
+  document.getElementById("board").innerHTML=`<div style="grid-column:1/-1;max-width:700px;margin:40px auto;font-size:20px">
+    <p><b>${escL(msg)}</b></p>
+    <p>Spillet henter spørgsmålene fra <code>${TXT}</code>, som skal ligge i samme mappe som denne side på serveren.</p>
+    <p>Åbner du siden direkte fra din computer, kan browseren ikke hente filen selv. Vælg den så her:</p>
+    <p><input type="file" id="pickTxt" accept=".txt,text/plain"></p></div>`;
+  const pick=document.getElementById("pickTxt");
+  pick.addEventListener("change",()=>{const f=pick.files[0];if(!f)return;const r=new FileReader();r.onload=()=>boot(String(r.result));r.readAsText(f,"utf-8")});
+}
+let started=false;
+function boot(txt){
+  const{G,warn}=parse(txt);
+  if(warn.length)console.warn("Jeopardy:\n"+warn.join("\n"));
+  if(!G.kategorier.length){fail("Der blev ikke fundet nogen kategorier i "+TXT+".");return}
+  if(started){location.reload();return}
+  started=true;start(G);
+}
+fetch(TXT,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.text()}).then(boot).catch(()=>fail("Kunne ikke hente "+TXT+"."));
+
+function start(G){
+const CATS=(G.kategorier||[]).filter(c=>c&&Array.isArray(c.felter));
+const ROWS=Math.max(0,...CATS.map(c=>c.felter.length));
+const NCH=Math.max(0,G.chancefelter|0),MINUS=!!G.minuspoint;
+const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const fmt=n=>(n<0?"−":"")+Math.abs(n).toLocaleString("da-DK");
+document.getElementById("title").textContent=G.titel||"Julefrokost Jeopardy";
+document.title=G.titel||"Julefrokost Jeopardy";
+const KEY="jeopardy-"+(G.titel||"")+"-"+CATS.map(c=>c.navn+c.felter.length).join("|");
+const fresh=()=>{const all=[];CATS.forEach((c,i)=>c.felter.forEach((_,j)=>all.push(i+"-"+j)));for(let i=all.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[all[i],all[k]]=[all[k],all[i]]}
+  return{names:(G.hold||["Hold 1","Hold 2","Hold 3"]).slice(0,3),scores:[0,0,0],used:[],chance:all.slice(0,NCH),turn:0}};
+let S=fresh();
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+while(S.names.length<3)S.names.push("Hold "+(S.names.length+1));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* Lydfiler: tjek én gang om hver fil findes */
+const audioOK={};
+function probe(src){if(!src||src in audioOK)return;audioOK[src]=null;const a=new Audio();a.preload="metadata";
+  a.addEventListener("loadedmetadata",()=>{audioOK[src]=true;if(cur&&cur.f.lyd===src)drawOv()},{once:true});
+  a.addEventListener("error",()=>{audioOK[src]=false;if(cur&&cur.f.lyd===src)drawOv()},{once:true});a.src=src}
+CATS.forEach(c=>c.felter.forEach(f=>probe(f.lyd)));
+let player=null;
+const ICON_PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',ICON_PAUSE='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+const mmss=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")};
+function getPlayer(){
+  if(!cur||!cur.f.lyd)return null;
+  if(player&&player.dataset.src===cur.f.lyd)return player;
+  if(player)player.pause();
+  player=new Audio(cur.f.lyd);player.dataset.src=cur.f.lyd;
+  ["timeupdate","play","pause","ended","loadedmetadata","durationchange"].forEach(ev=>player.addEventListener(ev,updAud));
+  return player;
+}
+function updAud(){
+  const fill=document.getElementById("fill");if(!fill)return;
+  const a=player&&cur&&player.dataset.src===cur.f.lyd?player:null,d=a&&isFinite(a.duration)?a.duration:0,t=a?a.currentTime:0,pc=d?t/d*100:0;
+  fill.style.width=pc+"%";
+  const bar=document.getElementById("bar");if(bar)bar.setAttribute("aria-valuenow",Math.round(pc));
+  const tm=document.getElementById("time");if(tm)tm.textContent=mmss(t)+" / "+mmss(d);
+  const pb=document.getElementById("play");if(pb){const on=a&&!a.paused&&!a.ended;pb.innerHTML=on?ICON_PAUSE:ICON_PLAY;pb.setAttribute("aria-label",on?"Pause":"Afspil")}
+}
+function seek(e){const bar=document.getElementById("bar"),a=getPlayer();if(!bar||!a||!isFinite(a.duration))return;const r=bar.getBoundingClientRect();a.currentTime=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width))*a.duration;updAud()}
+let dragging=false;
+document.addEventListener("pointerdown",e=>{if(e.target.closest("#bar")){dragging=true;getPlayer();seek(e)}});
+document.addEventListener("pointermove",e=>{if(dragging)seek(e)});
+document.addEventListener("pointerup",()=>{dragging=false});
+document.addEventListener("keydown",e=>{if(e.target.id!=="bar"||!player)return;if(e.key==="ArrowRight"){player.currentTime=Math.min(player.duration||0,player.currentTime+5);updAud()}if(e.key==="ArrowLeft"){player.currentTime=Math.max(0,player.currentTime-5);updAud()}});
+
+const board=document.getElementById("board"),teams=document.getElementById("teams"),ov=document.getElementById("ov"),turnEl=document.getElementById("turn");
+board.style.gridTemplateColumns=`repeat(${CATS.length||1},minmax(0,1fr))`;
+board.style.gridTemplateRows=`auto repeat(${ROWS||1},minmax(0,1fr))`;
+
+function drawBoard(){
+  let h=CATS.map(c=>`<div class="cat">${esc(c.navn)}</div>`).join("");
+  for(let j=0;j<ROWS;j++)h+=CATS.map((c,i)=>{const f=c.felter[j],id=i+"-"+j;if(!f)return"<div></div>";const u=S.used.includes(id);
+    return `<button class="tile${u?" used":""}" data-tile="${id}"${u?' disabled aria-label="Brugt"':` aria-label="${esc(c.navn)} ${f.point|0}"`}>${f.point|0}</button>`}).join("");
+  board.innerHTML=h;
+  const left=CATS.reduce((n,c,i)=>n+c.felter.filter((_,j)=>!S.used.includes(i+"-"+j)).length,0);
+  turnEl.textContent=left?`${S.names[S.turn]} vælger`:"Spillet er slut";
+}
+function drawTeams(){
+  teams.innerHTML=S.names.map((n,t)=>`<div class="team${t===S.turn?" on":""}">
+    <input id="name-${t}" data-name="${t}" value="${esc(n)}" aria-label="Holdnavn">
+    <div class="score${S.scores[t]<0?" neg":""}">${fmt(S.scores[t])}</div>
+    <div class="adj"><button data-adj="${t}" data-v="-100">−100</button><button data-adj="${t}" data-v="100">+100</button><button class="${t===S.turn?"mine":""}" data-turn="${t}">Vælger</button></div></div>`).join("");
+}
+
+/* Et felt i spil */
+let cur=null; // {i,j,f,id,chance,stage,team,mode}
+function open(id){
+  const[i,j]=id.split("-").map(Number),f=CATS[i].felter[j];
+  cur={i,j,f,id,chance:S.chance.includes(id),stage:S.chance.includes(id)?"chance":"clue",team:S.turn,mode:"normal"};
+  ov.hidden=false;drawOv();
+}
+function clueText(f){return audioOK[f.lyd]===true&&f.lydSvar?f.lydSvar:f.svar}
+function drawOv(){
+  if(!cur){ov.hidden=true;return}
+  const{f,i}=cur,p=f.point|0,top=`<div class="ov-top">${esc(CATS[i].navn)} · <span class="ov-pts">${p}</span></div>`;
+  if(cur.stage==="chance"){
+    const sc=S.scores[cur.team],stake=sc>0?`Rigtigt svar fordobler holdets point til ${fmt(sc*2)}. Forkert svar giver 0 point.`:`Holdet har ingen point endnu, så det spiller om ${fmt(p*2)} point. Forkert svar giver 0.`;
+    ov.innerHTML=`${top}<svg class="ov-lion" aria-hidden="true"><use href="#lion"/></svg><p class="chance">Dobbelt<br>eller intet!</p>
+    <p class="rule">Hvilket hold har valgt feltet?</p>
+    <div class="row">${S.names.map((n,t)=>`<button class="btn${t===cur.team?" sel":""}" data-pick="${t}">${esc(n)}</button>`).join("")}</div>
+    <p class="rule">${esc(S.names[cur.team])} vælger: ${stake}</p>
+    <div class="row"><button class="btn main" data-mode="double">Dobbelt eller intet</button><button class="btn" data-mode="normal">Spil sikkert om ${p}</button></div>`;
+    return;
+  }
+  const hasA=audioOK[f.lyd]===true,checking=f.lyd&&audioOK[f.lyd]===null;
+  const head=cur.mode==="double"?`<div class="ov-top" style="color:var(--lamp)">${esc(S.names[cur.team])} spiller dobbelt eller intet</div>`:"";
+  let h=`${top}${head}<p class="clue">${esc(clueText(f))}</p>`;
+  if(hasA)h+=`<div class="aud"><button class="ibtn" id="play" aria-label="Afspil">${ICON_PLAY}</button><button class="ibtn sec" id="stop" aria-label="Stop"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/></svg></button>
+    <div class="bar" id="bar" role="slider" aria-label="Sangens forløb" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><div class="fill" id="fill"></div></div><span class="time" id="time">0:00 / 0:00</span></div>`;
+  else if(checking)h+=`<p class="muted">Leder efter lydfil …</p>`;
+  if(cur.stage==="clue"){
+    h+=`<div class="row"><button class="btn main" id="reveal">Vis spørgsmål</button></div>`;
+  }else{
+    h+=`<div class="resp">${esc(f.spoergsmaal)}</div>`;
+    if(cur.chance){
+      h+=`<div class="row"><button class="btn ok" data-res="1">${esc(S.names[cur.team])} svarede rigtigt</button><button class="btn no" data-res="0">${esc(S.names[cur.team])} svarede forkert</button></div>`;
+    }else{
+      h+=`<p class="rule">Hvem svarede rigtigt?</p><div class="row">${S.names.map((n,t)=>`<button class="btn ok" data-win="${t}">${esc(n)} +${p}</button>`).join("")}</div>`;
+      if(MINUS)h+=`<p class="rule">Forkerte svar (minuspoint):</p><div class="row">${S.names.map((n,t)=>`<button class="btn no" data-lose="${t}">${esc(n)} −${p}</button>`).join("")}</div>`;
+      h+=`<div class="row"><button class="btn" id="none">Ingen svarede rigtigt</button></div>`;
+    }
+  }
+  ov.innerHTML=h;
+  updAud();
+}
+function close(){if(player){player.pause();player=null}S.used.includes(cur.id)||S.used.push(cur.id);cur=null;save();ov.hidden=true;drawBoard();drawTeams();checkEnd()}
+function checkEnd(){
+  const total=CATS.reduce((n,c)=>n+c.felter.length,0);
+  if(S.used.length<total)return;
+  const order=S.names.map((n,t)=>({n,s:S.scores[t]})).sort((a,b)=>b.s-a.s),best=order[0].s,win=order.filter(o=>o.s===best).map(o=>o.n);
+  ov.hidden=false;ov.innerHTML=`<svg class="ov-lion" aria-hidden="true"><use href="#lion"/></svg><p class="chance">${win.length>1?"Uafgjort!":esc(win[0])+" vinder!"}</p>
+  <ol class="end-list">${order.map(o=>`<li>${esc(o.n)}: <b>${fmt(o.s)}</b></li>`).join("")}</ol>
+  <div class="row"><button class="btn" id="closeend">Se brættet</button><button class="btn main" id="newgame2">Nyt spil</button></div>`;
+}
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.tile){open(b.dataset.tile);return}
+  if(b.dataset.adj!==undefined){S.scores[+b.dataset.adj]+=+b.dataset.v;save();drawTeams();return}
+  if(b.dataset.turn!==undefined){S.turn=+b.dataset.turn;save();drawTeams();drawBoard();return}
+  if(b.dataset.pick!==undefined){cur.team=+b.dataset.pick;drawOv();return}
+  if(b.dataset.mode){cur.mode=b.dataset.mode;cur.stage="clue";drawOv();return}
+  if(b.id==="reveal"){cur.stage="resp";drawOv();return}
+  if(b.id==="play"){const a=getPlayer();if(!a)return;if(a.paused)a.play().catch(()=>{});else a.pause();return}
+  if(b.id==="stop"){if(player){player.pause();player.currentTime=0;updAud()}return}
+  if(b.dataset.win!==undefined){const t=+b.dataset.win;S.scores[t]+=cur.f.point|0;S.turn=t;close();return}
+  if(b.dataset.lose!==undefined){S.scores[+b.dataset.lose]-=cur.f.point|0;save();drawTeams();b.disabled=true;return}
+  if(b.id==="none"){close();return}
+  if(b.dataset.res!==undefined){
+    const t=cur.team,p=cur.f.point|0,ok=b.dataset.res==="1";
+    if(cur.mode==="double"){if(ok){S.scores[t]=S.scores[t]>0?S.scores[t]*2:p*2;S.turn=t}else{S.scores[t]=0}}
+    else{if(ok){S.scores[t]+=p;S.turn=t}else if(MINUS){S.scores[t]-=p}}
+    close();return}
+  if(b.id==="closeend"){ov.hidden=true;return}
+  if(b.id==="newgame"||b.id==="newgame2"){
+    if(b.dataset.sure){const names=S.names.slice();S=fresh();S.names=names;save();cur=null;ov.hidden=true;drawBoard();drawTeams()}
+    else{b.dataset.sure="1";b.textContent="Tryk igen for at nulstille";setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent="Nyt spil"}},4000)}
+  }
+});
+document.addEventListener("input",e=>{if(e.target.dataset.name!==undefined){S.names[+e.target.dataset.name]=e.target.value;save();turnEl.textContent=`${S.names[S.turn]} vælger`}});
+drawBoard();drawTeams();checkEnd();
+}
+}
+</script>
+</body>
+</html>

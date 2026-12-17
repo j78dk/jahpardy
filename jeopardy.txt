@@ -1,0 +1,108 @@
+# ==========================================================
+# Jeopardy: spørgsmål og svar
+#
+# Linjer, der starter med #, er kommentarer og bliver ignoreret.
+# Tomme linjer er også ok.
+#
+# I Jeopardy vises SVARET, og holdene skal finde SPØRGSMÅLET.
+#
+#   Category1:   Kategoriens navn
+#   Answer1.1:   Det, der vises på skærmen
+#   Question1.1: Det rigtige spørgsmål
+#
+# Tallet før punktum er kategorien, tallet efter er feltet.
+# Felt 1 giver 100 point, felt 2 giver 200 point osv.
+#
+# Valgfrie linjer:
+#   Points1.1:      Andet antal point end standard
+#   Sound1.1:       lyd/filnavn.mp3  (lydfil i mappen "lyd")
+#   SoundAnswer1.1: Tekst, der vises i stedet for Answer, når lydfilen findes
+#
+# Gem filen som UTF-8, så æ, ø og å bliver vist rigtigt.
+# ==========================================================
+
+Title: Julefrokost Jeopardy
+Teams: Hold 1, Hold 2, Hold 3
+# Antal skjulte "Dobbelt eller intet"-felter:
+Chance: 3
+# Giver et forkert svar minuspoint? (ja/nej)
+Minus: nej
+
+
+Category1: Industrialiseringen
+Answer1.1: Denne maskine kører på damp og drev de første fabrikker og tog.
+Question1.1: Hvad er dampmaskinen?
+Answer1.2: Det sorte brændsel, man fyrede med i dampmaskinerne.
+Question1.2: Hvad er kul?
+Answer1.3: Landet, hvor industrialiseringen begyndte.
+Question1.3: Hvad er England?
+Answer1.4: Byen, som Danmarks første jernbane kørte til fra København i 1847.
+Question1.4: Hvad er Roskilde?
+Answer1.5: Han opdagede i 1820, at elektricitet og magnetisme hænger sammen.
+Question1.5: Hvem er H.C. Ørsted?
+
+
+Category2: København dengang
+Answer2.1: Indtil 1852 måtte man ikke bygge huse uden for dem.
+Question2.1: Hvad er voldene?
+Answer2.2: Sygdommen, der kom med beskidt vand og slog tusindvis ihjel i 1853.
+Question2.2: Hvad er kolera?
+Answer2.3: Den store bygning på Rådhuspladsen, der stod færdig i 1905.
+Question2.3: Hvad er Københavns Rådhus?
+Answer2.4: Fællesnavnet for Vesterbro, Nørrebro og Østerbro.
+Question2.4: Hvad er brokvartererne?
+Answer2.5: Det uhøflige kaldenavn for det fattige kvarter omkring Larsbjørnsstræde.
+Question2.5: Hvad er Pisserenden?
+
+
+Category3: Arbejderliv
+Answer3.1: Det, arbejderne gør, når de nægter at arbejde i protest.
+Question3.1: Hvad er at strejke?
+Answer3.2: Toilettet ude i gården, som mange familier delte.
+Question3.2: Hvad er et das?
+Answer3.3: Foreningen, hvor arbejdere i samme fag står sammen.
+Question3.3: Hvad er en fagforening?
+Answer3.4: Partiet, som arbejderne startede i 1871.
+Question3.4: Hvad er Socialdemokratiet?
+Answer3.5: Så mange timer om dagen blev arbejdsdagen sat til i 1919.
+Question3.5: Hvad er 8 timer?
+
+
+Category4: Jul i Danmark
+Answer4.1: Juledesserten, hvor der gemmer sig en hel mandel.
+Question4.1: Hvad er risalamande?
+Answer4.2: Han bor på loftet, har rød hue og skal have risengrød.
+Question4.2: Hvem er nissen?
+Answer4.3: Antallet af lys i en adventskrans.
+Question4.3: Hvad er 4?
+Answer4.4: Eventyrforfatteren, der har lavet det ældste kendte flettede julehjerte.
+Question4.4: Hvem er H.C. Andersen?
+Answer4.5: Mærket til julebreve, som en dansk postmand fandt på i 1904.
+Question4.5: Hvad er julemærket?
+
+
+Category5: Lyt og gæt
+Answer5.1: Julesangen om træet, vi danser om. Den blev skrevet af Peter Faber i 1848.
+Question5.1: Hvad er "Højt fra træets grønne top"?
+Sound5.1: lyd/jul1.mp3
+SoundAnswer5.1: Lyt! Hvilken julesang er det?
+
+Answer5.2: Den danske udgave af den tyske julesang "Stille Nacht".
+Question5.2: Hvad er "Glade jul"?
+Sound5.2: lyd/jul2.mp3
+SoundAnswer5.2: Lyt! Hvilken julesang er det?
+
+Answer5.3: Den hurtige sang, man løber rundt i hele huset til efter dansen om juletræet.
+Question5.3: Hvad er "Nu har vi jul igen"?
+Sound5.3: lyd/jul3.mp3
+SoundAnswer5.3: Lyt! Hvilken julesang er det?
+
+Answer5.4: Julesalmen om barnet, der blev født i den by, hvor Jesus kom til verden.
+Question5.4: Hvad er "Et barn er født i Betlehem"?
+Sound5.4: lyd/jul4.mp3
+SoundAnswer5.4: Lyt! Hvilken julesalme er det?
+
+Answer5.5: Grundtvigs julesalme, hvor klokkerne skal ringe julen ind.
+Question5.5: Hvad er "Kimer, I klokker"?
+Sound5.5: lyd/jul5.mp3
+SoundAnswer5.5: Lyt! Hvilken julesalme er det?
