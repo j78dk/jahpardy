@@ -35,8 +35,8 @@ Answer1.1: Den seneste udgivelse fra Bob Marley & The Wailers
 Question1.1: Hvad er "Roots, Rock, Reggae: Live At The Hammersmith"?
 Answer1.2: Antallet af officielle Bob Marley live udgivelser.
 Question1.2: Hvad er "nul"?
-Answer1.3: Nævn fem tunes fra "Natty Dread"
-Question1.3: Jonas vurderer
+Answer1.3: Nævn fem tunes fra originaludgivelse af "Natty Dread"
+Question1.3: Lively up yourself, No Woman No Cry, Them Belly Full, Rebel Music, So Jah Say, Natty Dread, Bend Down Low, Talkin' Blues, Revolution.
 Answer1.4: Denne CBS udgivelse fra 1972, er en af de eneste solo udgivelser fra Bob Marley.
 Question1.4: Hvad er "Reggae on Broadway"?
 Answer1.5: Året hvor Bob Marley gifter sig med Rita Anderson.
