@@ -23,7 +23,7 @@
 # ==========================================================
 
 Title: JAH PARDY
-Teams: Hold 1, Hold 2, Hold 3, Hold 4, Hold 5
+Teams: Hold 1, Hold 2, Hold 3
 # Antal skjulte "Dobbelt eller intet"-felter:
 Chance: 3
 # Giver et forkert svar minuspoint? (ja/nej)
