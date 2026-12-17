@@ -47,23 +47,18 @@ Category2: Riddimwise?
 Answer2.1: Rytmen alle skal og må kende til.
 Question2.1: Hvad er "Sleng Teng" (Jammy's, 1985)
 Sound2.1: riddimwise/sleng_teng.mp3
-SoundAnswer2.1: Rytmen alle skal og må kende til.
 Answer2.2: Rytmen der løst er baseret på "Night Nurse"
 Question2.2: Hvad er "Doctor's Darling" (Germaican, 2006)
 Sound2.2: riddimwise/doctors_darling.mp3
-SoundAnswer2.2: Rytmen der løst er baseret på "Night Nurse"
 Answer2.3: Den ene af de to svensk producerede rytmer.
 Question2.3: Hvad er "Roots Tonic" (Hi-Score, 2004)
 Sound2.3: riddimwise/roots_tonic.mp3
-SoundAnswer2.3: Rytmen der løst er baseret på "Night Nurse"
 Answer2.4: Skabt af Lenky Marshden manden bag "Diwali"
 Question2.4: Hvad er "Swazzi" (40/40, 2007)
 Sound2.4: riddimwise/swazzi.mp3
-SoundAnswer2.4: Skabt af Lenky Marshden manden bag "Diwali
 Answer2.5: Rytmen der lagde Jamrock ned i 2026.
 Question2.5: Hvad er "Hill And Gully" (Di Genius, 2026)
 Sound2.5: riddimwise/hill_and_gully.mp3
-SoundAnswer2.5: Hvad er "Hill And Gully" (Di Genius, 2026)
 
 Category3: Word, Power, Sound	
 Answer3.1: Zim Zimma
