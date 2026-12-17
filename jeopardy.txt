@@ -45,7 +45,7 @@ Question1.5: Hvad er "1966"?
 Category2: Riddimwise?
 Answer2.1: Rytmen alle skal og må kende til.
 Question2.1: Hvad er "Sleng Teng" (Jammy's, 1985)
-Sound2.1: /riddimwise/slengteng.mp3
+Sound2.1: /riddimwise/sleng_teng.mp3
 SoundAnswer2.1: Rytmen alle skal og må kende til.
 Answer2.2: Rytmen der løst er baseret på "Night Nurse"
 Question2.2: Hvad er "Doctor's Darling" (Germaican, 2006)
