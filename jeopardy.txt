@@ -15,6 +15,7 @@
 #
 # Valgfrie linjer:
 #   Points1.1:      Andet antal point end standard
+#   HintCost: 50
 #   Sound1.1:       lyd/filnavn.mp3  (lydfil i mappen "lyd")
 #   SoundAnswer1.1: Tekst, der vises i stedet for Answer, når lydfilen findes
 #
