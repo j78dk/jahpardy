@@ -31,7 +31,7 @@ Minus: nej
 
 
 Category1: 56 Hope Road
-Answer1.1: Den eneste udgivelse fra Bob Marley & The Wailers
+Answer1.1: Den seneste udgivelse fra Bob Marley & The Wailers
 Question1.1: Hvad er "Roots, Rock, Reggae: Live At The Hammersmith"?
 Answer1.2: Antallet af officielle Bob Marley live udgivelser.
 Question1.2: Hvad er "nul"?
