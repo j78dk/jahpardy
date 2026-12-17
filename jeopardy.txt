@@ -21,7 +21,7 @@
 # Gem filen som UTF-8, så æ, ø og å bliver vist rigtigt.
 # ==========================================================
 
-Title: Julefrokost Jahpardy
+Title: JAH PARDY
 Teams: Hold 1, Hold 2, Hold 3
 # Antal skjulte "Dobbelt eller intet"-felter:
 Chance: 3
@@ -29,80 +29,72 @@ Chance: 3
 Minus: nej
 
 
-Category1: Industrialiseringen
-Answer1.1: Denne maskine kører på damp og drev de første fabrikker og tog.
-Question1.1: Hvad er dampmaskinen?
-Answer1.2: Det sorte brændsel, man fyrede med i dampmaskinerne.
-Question1.2: Hvad er kul?
-Answer1.3: Landet, hvor industrialiseringen begyndte.
-Question1.3: Hvad er England?
-Answer1.4: Byen, som Danmarks første jernbane kørte til fra København i 1847.
-Question1.4: Hvad er Roskilde?
-Answer1.5: Han opdagede i 1820, at elektricitet og magnetisme hænger sammen.
-Question1.5: Hvem er H.C. Ørsted?
+Category1: 56 Hope Road
+Answer1.1: Den eneste udgivelse fra Bob Marley & The Wailers
+Question1.1: Hvad er "Roots, Rock, Reggae: Live At The Hammersmith"?
+Answer1.2: Antallet af officielle Bob Marley live udgivelser.
+Question1.2: Hvad er "nul"?
+Answer1.3: Nævn fem tunes fra "Natty Dread"
+Question1.3: Jonas vurderer
+Answer1.4: Denne CBS udgivelse fra 1972, er en af de eneste solo udgivelser fra Bob Marley.
+Question1.4: Hvad er "Reggae on Broadway"?
+Answer1.5: Året hvor Bob Marley gifter sig med Rita Anderson.
+Question1.5: Hvad er "1966"?
 
 
-Category2: København dengang
-Answer2.1: Indtil 1852 måtte man ikke bygge huse uden for dem.
-Question2.1: Hvad er voldene?
-Answer2.2: Sygdommen, der kom med beskidt vand og slog tusindvis ihjel i 1853.
-Question2.2: Hvad er kolera?
-Answer2.3: Den store bygning på Rådhuspladsen, der stod færdig i 1905.
-Question2.3: Hvad er Københavns Rådhus?
-Answer2.4: Fællesnavnet for Vesterbro, Nørrebro og Østerbro.
-Question2.4: Hvad er brokvartererne?
-Answer2.5: Det uhøflige kaldenavn for det fattige kvarter omkring Larsbjørnsstræde.
-Question2.5: Hvad er Pisserenden?
+Category2: Riddimwise?
+Answer2.1: Rytmen alle skal og må kende til.
+Question2.1: Hvad er "Sleng Teng" (Jammy's, 1985)
+Sound2.1: 
+SoundAnswer2.1: Indtil 1852 måtte man ikke bygge huse uden for dem.
+
+Answer2.2: Rytmen der løst er baseret på "Night Nurse"
+Question2.2: Hvad er "Doctor's Darling" (Germaican, 2006)
+
+Answer2.3: Den ene af de to svensk producerede rytmer.
+Question2.3: Hvad er "Roots Tonic" (Hi-Score, 2004)
+
+Answer2.4: Skabt af Lenky Marshden manden bag "Diwali"
+Question2.4: Hvad er "Swazzi" (40/40, 2007)
+
+Answer2.5: Rytmen der lagde Jamrock ned i 2026.
+Question2.5: Hvad er "Hill And Gully" (Di Genius, 2026)
 
 
-Category3: Arbejderliv
-Answer3.1: Det, arbejderne gør, når de nægter at arbejde i protest.
-Question3.1: Hvad er at strejke?
-Answer3.2: Toilettet ude i gården, som mange familier delte.
-Question3.2: Hvad er et das?
-Answer3.3: Foreningen, hvor arbejdere i samme fag står sammen.
-Question3.3: Hvad er en fagforening?
-Answer3.4: Partiet, som arbejderne startede i 1871.
-Question3.4: Hvad er Socialdemokratiet?
-Answer3.5: Så mange timer om dagen blev arbejdsdagen sat til i 1919.
-Question3.5: Hvad er 8 timer?
+Category3: Word, Power, Sound	
+Answer3.1: Zim Zimma
+Question3.1: Hvad er "Who got the keys to my Bimma"?
+Answer3.2: De lyver overfor dig, mandag, tirsdag, onsdag, torsdag, fredag, lørdag. Men søndag lyver de _____ over for dig.
+Question3.2: Hvad er "To gange"?
+Answer3.3: Ordet for når rastaer diskuterer.
+Question3.3: Hvad er "Reasoning"?
+Answer3.4: Dette sted er "cool and deadly" ifølge Barrington Levy
+Question3.4: Hvad er "Spanish Town" eller "Prison Oval Rock"?
+Answer3.5: Cultures "Two Sevens Clash" advarede om kaos på denne dato
+Question3.5: Hvad er "7. juli 1977 (7/7/77)?
 
 
-Category4: Jul i Danmark
-Answer4.1: Juledesserten, hvor der gemmer sig en hel mandel.
-Question4.1: Hvad er risalamande?
-Answer4.2: Han bor på loftet, har rød hue og skal have risengrød.
-Question4.2: Hvem er nissen?
-Answer4.3: Antallet af lys i en adventskrans.
-Question4.3: Hvad er 4?
-Answer4.4: Eventyrforfatteren, der har lavet det ældste kendte flettede julehjerte.
-Question4.4: Hvem er H.C. Andersen?
-Answer4.5: Mærket til julebreve, som en dansk postmand fandt på i 1904.
-Question4.5: Hvad er julemærket?
+Category4: Medication
+Answer4.1: I took a spliff this morning of my...
+Question4.1: Hvad er "International Herb"?
+Answer4.2: Cannabis blev fundet på dennes grav.
+Question4.2: Hvem er "King Solomon" eller "Kong Salomon"?
+Answer4.3: Stedet hvor Peter Tosh røg Chalice og Spliff
+Question4.3: Hvad er "Buckingham Palace"?
+Answer4.4: Jamaica afkriminaliserede marijuana dette år.
+Question4.4: Hvad er "2015"?
+Answer4.5: Han sang "Peter Tosh pon chalice inna Buckinham Palace"
+Question4.5: Hvem er "Bounty Killer" (Smoke The Herb, Kingston 11, 1994)?
 
 
-Category5: Lyt og gæt
-Answer5.1: Julesangen om træet, vi danser om. Den blev skrevet af Peter Faber i 1848.
-Question5.1: Hvad er "Højt fra træets grønne top"?
-Sound5.1: lyd/jul1.mp3
-SoundAnswer5.1: Lyt! Hvilken julesang er det?
-
-Answer5.2: Den danske udgave af den tyske julesang "Stille Nacht".
-Question5.2: Hvad er "Glade jul"?
-Sound5.2: lyd/jul2.mp3
-SoundAnswer5.2: Lyt! Hvilken julesang er det?
-
-Answer5.3: Den hurtige sang, man løber rundt i hele huset til efter dansen om juletræet.
-Question5.3: Hvad er "Nu har vi jul igen"?
-Sound5.3: lyd/jul3.mp3
-SoundAnswer5.3: Lyt! Hvilken julesang er det?
-
-Answer5.4: Julesalmen om barnet, der blev født i den by, hvor Jesus kom til verden.
-Question5.4: Hvad er "Et barn er født i Betlehem"?
-Sound5.4: lyd/jul4.mp3
-SoundAnswer5.4: Lyt! Hvilken julesalme er det?
-
-Answer5.5: Grundtvigs julesalme, hvor klokkerne skal ringe julen ind.
-Question5.5: Hvad er "Kimer, I klokker"?
-Sound5.5: lyd/jul5.mp3
-SoundAnswer5.5: Lyt! Hvilken julesalme er det?
+Category5:56 Slipe Road
+Answer5.1: Grundlægger af Penthouse Records
+Question5.1: Hvem er "Donovan Germain"?
+Answer5.2: Hun lavede et cover af "Stepping To Mt. Zion" i 1996.
+Question5.2: Hvem er "Marcia Griffiths"?
+Answer5.3: Buju Bantons første album for Penthouse Records
+Question5.3: Hvad er "Mr. Mention" (1992)?
+Answer5.4: Nævn 5 kunstnere som Dave Kelly har produceret for på Penthouse?
+Question5.4: Jonas godkender. 
+Answer5.5: Flintstone-elskende deejay som var signet til Penthouse i 1991
+Question5.5: Hvem er "(Mad) Cobra"?
