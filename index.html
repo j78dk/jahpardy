@@ -35,11 +35,13 @@ h1{margin:0;font-size:clamp(26px,3.4vw,44px)}
 .tile:hover{transform:scale(1.03)}
 .tile:focus-visible,.btn:focus-visible,.hbtn:focus-visible{outline:4px solid var(--lamp);outline-offset:2px}
 .tile.used{background:transparent;border:2px dashed #4a3a35;color:transparent;cursor:default;box-shadow:none;transform:none}
-.teams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,1vw,14px);padding:clamp(8px,1vw,14px) max(16px,2vw) clamp(10px,1.2vw,16px)}
+.teams{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:clamp(6px,1vw,14px);padding:clamp(8px,1vw,14px) max(16px,2vw) clamp(10px,1.2vw,16px)}
 .team{background:var(--card);border-radius:14px;padding:10px 14px;border:4px solid transparent;display:flex;flex-direction:column;gap:4px}
 .team{border-top:6px solid var(--green)}
-.team:nth-child(2){border-top-color:var(--gold)}
-.team:nth-child(3){border-top-color:var(--red)}
+.team:nth-child(3n+2){border-top-color:var(--gold)}
+.team:nth-child(3n){border-top-color:var(--red)}
+.many .score{font-size:clamp(26px,3.2vw,48px)}
+.many .team{padding:8px 10px}
 .team.on{border-color:var(--lamp)}
 .team input{background:transparent;border:0;border-bottom:2px solid #4a3a35;color:var(--ink);font-family:inherit;font-size:clamp(16px,1.6vw,22px);font-weight:700;width:100%;padding:2px 0}
 .team input:focus{outline:none;border-color:var(--lamp)}
@@ -107,7 +109,7 @@ h1{margin:0;font-size:clamp(26px,3.4vw,44px)}
 {
 const TXT="jeopardy.txt";
 const escL=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
- 
+
 /* Læs tekstformatet: Category1:, Answer1.1:, Question1.1:, Sound1.1:, SoundAnswer1.1:, Points1.1: */
 function parse(txt){
   const G={titel:"Julefrokost Jeopardy",hold:["Hold 1","Hold 2","Hold 3"],chancefelter:3,minuspoint:false,kategorier:[]},cats={},warn=[];
@@ -134,7 +136,7 @@ function parse(txt){
     return{navn:C.navn,felter};}).filter(C=>C.felter.length);
   return{G,warn};
 }
- 
+
 function fail(msg){
   document.getElementById("board").innerHTML=`<div style="grid-column:1/-1;max-width:700px;margin:40px auto;font-size:20px">
     <p><b>${escL(msg)}</b></p>
@@ -153,7 +155,7 @@ function boot(txt){
   started=true;start(G);
 }
 fetch(TXT,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.text()}).then(boot).catch(()=>fail("Kunne ikke hente "+TXT+"."));
- 
+
 function start(G){
 const CATS=(G.kategorier||[]).filter(c=>c&&Array.isArray(c.felter));
 const ROWS=Math.max(0,...CATS.map(c=>c.felter.length));
@@ -163,14 +165,16 @@ const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const fmt=n=>(n<0?"−":"")+Math.abs(n).toLocaleString("da-DK");
 document.getElementById("title").textContent=G.titel||"Julefrokost Jeopardy";
 document.title=G.titel||"Julefrokost Jeopardy";
-const KEY="jeopardy-"+(G.titel||"")+"-"+CATS.map(c=>c.navn+c.felter.length).join("|");
+const TEAMS=(G.hold&&G.hold.length?G.hold:["Hold 1","Hold 2","Hold 3"]).slice(0,8);
+const KEY="jeopardy-"+TEAMS.length+"-"+(G.titel||"")+"-"+CATS.map(c=>c.navn+c.felter.length).join("|");
 const fresh=()=>{const all=[];CATS.forEach((c,i)=>c.felter.forEach((_,j)=>all.push(i+"-"+j)));for(let i=all.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[all[i],all[k]]=[all[k],all[i]]}
-  return{names:(G.hold||["Hold 1","Hold 2","Hold 3"]).slice(0,3),scores:[0,0,0],used:[],chance:all.slice(0,NCH),turn:0}};
+  return{names:TEAMS.slice(),scores:TEAMS.map(()=>0),used:[],chance:all.slice(0,NCH),turn:0}};
 let S=fresh();
 try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
-while(S.names.length<3)S.names.push("Hold "+(S.names.length+1));
+while(S.names.length<TEAMS.length)S.names.push(TEAMS[S.names.length]);S.names.length=TEAMS.length;
+while(S.scores.length<TEAMS.length)S.scores.push(0);S.scores.length=TEAMS.length;if(S.turn>=TEAMS.length)S.turn=0;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
- 
+
 /* Lydfiler: tjek én gang om hver fil findes */
 const audioOK={};
 function probe(src){if(!src||src in audioOK)return;audioOK[src]=null;const a=new Audio();a.preload="metadata";
@@ -202,11 +206,12 @@ document.addEventListener("pointerdown",e=>{if(e.target.closest("#bar")){draggin
 document.addEventListener("pointermove",e=>{if(dragging)seek(e)});
 document.addEventListener("pointerup",()=>{dragging=false});
 document.addEventListener("keydown",e=>{if(e.target.id!=="bar"||!player)return;if(e.key==="ArrowRight"){player.currentTime=Math.min(player.duration||0,player.currentTime+5);updAud()}if(e.key==="ArrowLeft"){player.currentTime=Math.max(0,player.currentTime-5);updAud()}});
- 
+
 const board=document.getElementById("board"),teams=document.getElementById("teams"),ov=document.getElementById("ov"),turnEl=document.getElementById("turn");
+teams.style.setProperty("--n",TEAMS.length<=6?TEAMS.length:4);teams.classList.toggle("many",TEAMS.length>3);
 board.style.gridTemplateColumns=`repeat(${CATS.length||1},minmax(0,1fr))`;
 board.style.gridTemplateRows=`auto repeat(${ROWS||1},minmax(0,1fr))`;
- 
+
 function drawBoard(){
   let h=CATS.map(c=>`<div class="cat">${esc(c.navn)}</div>`).join("");
   for(let j=0;j<ROWS;j++)h+=CATS.map((c,i)=>{const f=c.felter[j],id=i+"-"+j;if(!f)return"<div></div>";const u=S.used.includes(id);
@@ -221,7 +226,7 @@ function drawTeams(){
     <div class="score${S.scores[t]<0?" neg":""}">${fmt(S.scores[t])}</div>
     <div class="adj"><button data-adj="${t}" data-v="-100">−100</button><button data-adj="${t}" data-v="100">+100</button><button class="${t===S.turn?"mine":""}" data-turn="${t}">Vælger</button></div></div>`).join("");
 }
- 
+
 /* Et felt i spil */
 let cur=null; // {i,j,f,id,chance,stage,team,mode}
 function open(id){
@@ -275,7 +280,7 @@ function checkEnd(){
   <ol class="end-list">${order.map(o=>`<li>${esc(o.n)}: <b>${fmt(o.s)}</b></li>`).join("")}</ol>
   <div class="row"><button class="btn" id="closeend">Se brættet</button><button class="btn main" id="newgame2">Nyt spil</button></div>`;
 }
- 
+
 document.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
   if(b.dataset.tile){open(b.dataset.tile);return}
@@ -308,4 +313,3 @@ drawBoard();drawTeams();checkEnd();
 </script>
 </body>
 </html>
- 
