@@ -93,7 +93,7 @@ Answer5.3: Buju Bantons første album for Penthouse Records
 Question5.3: Hvad er "Mr. Mention" (1992)?
 Answer5.4: Flintstone-elskende deejay som var signet til Penthouse i 1991
 Question5.4: Hvem er "(Mad) Cobra"?
-Hint4.4: Han stammer fra "the fuck pussy generation".
+Hint5.4: Han stammer fra "the fuck pussy generation".
 Answer5.5: Var engineer og producer fra 1988 og frem mod 1992-93?
 Question5.5: Hvem er Dave Kelly
 Hint5.5: Han er manden bad rytmer som Arab Attack, Pepperseed og Joyride
