@@ -79,10 +79,10 @@ Answer4.2: Cannabis blev fundet på dennes grav.
 Question4.2: Hvem er "King Solomon" eller "Kong Salomon"?
 Answer4.3: Stedet hvor Peter Tosh røg Chalice og Spliff
 Question4.3: Hvad er "Buckingham Palace"?
-Answer4.4: Jamaica afkriminaliserede marijuana dette år.
-Question4.4: Hvad er "2015"?
-Answer4.5: Han sang "Peter Tosh pon chalice inna Buckinham Palace"
-Question4.5: Hvem er "Bounty Killer" (Smoke The Herb, Kingston 11, 1994)?
+Answer4.4: Ordet "ganja" kom til Jamaica med disse arbejdere, der ankom fra 1845 og frem.
+Question4.4: Hvem er "indiske kontraktarbejdere" (indentured labourers)?
+Answer4.5: Jamaica afkriminaliserede marijuana dette år.
+Question4.5: Hvad er "2015"?
 
 Category5:56 Slipe Road
 Answer5.1: Grundlægger af Penthouse Records
@@ -91,7 +91,9 @@ Answer5.2: Hun lavede et cover af "Stepping To Mt. Zion" i 1996.
 Question5.2: Hvem er "Marcia Griffiths"?
 Answer5.3: Buju Bantons første album for Penthouse Records
 Question5.3: Hvad er "Mr. Mention" (1992)?
-Answer5.4: Nævn 5 kunstnere som Dave Kelly har produceret for på Penthouse?
-Question5.4: Jonas vurderer. 
-Answer5.5: Flintstone-elskende deejay som var signet til Penthouse i 1991
-Question5.5: Hvem er "(Mad) Cobra"?
+Answer5.4: Flintstone-elskende deejay som var signet til Penthouse i 1991
+Question5.4: Hvem er "(Mad) Cobra"?
+Hint3.4: Han stammer fra "the fuck pussy generation".
+Answer5.5: Var engineer og producer fra 1988 og frem mod 1992-93?
+Question5.5: Hvem er Dave Kelly
+Hint5.5: Han er manden bad rytmer som Arab Attack, Pepperseed og Joyride
