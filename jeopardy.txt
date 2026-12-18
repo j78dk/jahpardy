@@ -75,12 +75,12 @@ Question3.5: Hvad er "7. juli 1977 (7/7/77)?
 Category4: Medication
 Answer4.1: I took a spliff this morning of my...
 Question4.1: Hvad er "International Herb"?
-Answer4.2: Cannabis blev fundet på dennes grav.
-Question4.2: Hvem er "King Solomon" eller "Kong Salomon"?
+Answer4.2: Ordet "ganja" kom til Jamaica med disse arbejdere, der ankom fra 1845 og frem.
+Question4.2: Hvem er "indiske kontraktarbejdere" (indentured labourers)?
 Answer4.3: Stedet hvor Peter Tosh røg Chalice og Spliff
 Question4.3: Hvad er "Buckingham Palace"?
-Answer4.4: Ordet "ganja" kom til Jamaica med disse arbejdere, der ankom fra 1845 og frem.
-Question4.4: Hvem er "indiske kontraktarbejdere" (indentured labourers)?
+Answer4.4: Titlen på Daweh Congos hit single fra 1997
+Question4.4: Hvad er "Coconut Chalice"?
 Answer4.5: Jamaica afkriminaliserede marijuana dette år.
 Question4.5: Hvad er "2015"?
 
