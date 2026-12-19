@@ -30,14 +30,14 @@ Chance: 3
 Minus: nej
 
 Category1: 56 Hope Road
-Answer1.1: Manden der står krediteret som sangskriver på "No Woman, No Cry".
-Question1.1: Hvem er "Vincent 'Tata' Ford"?
+Answer1.1: Denne CBS udgivelse fra 1972, er en af de eneste solo udgivelser fra Bob Marley.
+Question1.1: Hvad er "Reggae on Broadway"?
 Answer1.2: Byen i USA, hvor Bob boede hos sin mor og arbejdede på fabrik i 1966.
 Question1.2: Hvad er "Wilmington, Delaware"?
 Answer1.3: Pladeselskabet som Bob og Rita startede i 1966, før Tuff Gong.
 Question1.3: Hvad er "Wail 'N Soul 'M"?
-Answer1.4: Den amerikanske sessionguitarist, som Chris Blackwell lagde på "Concrete Jungle" og andre numre på "Catch a Fire".
-Question1.4: Hvem er "Wayne Perkins"?
+Answer1.4: Manden der står krediteret som sangskriver på "No Woman, No Cry".
+Question1.4: Hvem er "Vincent 'Tata' Ford"?
 Answer1.5: Det navn Bob fik, da han blev døbt i den etiopisk-ortodokse kirke kort før sin død.
 Question1.5: Hvad er "Berhane Selassie"?
 
