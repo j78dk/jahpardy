@@ -51,9 +51,9 @@ Sound2.2: riddimwise/doctors_darling.mp3
 Answer2.3: Den ene af de to svensk producerede rytmer.
 Question2.3: Hvad er "Roots Tonic" (Hi-Score, 2004)
 Sound2.3: riddimwise/roots_tonic.mp3
-Answer2.4: Skabt af Lenky Marshden manden bag "Diwali"
-Question2.4: Hvad er "Swazzi" (40/40, 2007)
-Sound2.4: riddimwise/swazzi.mp3
+Answer2.4: Soul Vendors indspillede denne rytme i 1968.
+Question2.4: Hvad er "Dead In The Arena" (Studio One, 1968)
+Sound2.4: riddimwise/dead_in_the_arena.mp3
 Answer2.5: Rytmen der lagde Jamrock ned i 2026.
 Question2.5: Hvad er "Hill And Gully" (Di Genius, 2026)
 Sound2.5: riddimwise/hill_and_gully.mp3
